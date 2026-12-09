@@ -815,8 +815,16 @@ public final class io/github/darkryh/dispatch/widget/TableColumnWidth$Weight : i
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/darkryh/dispatch/widget/TableEscapeBehavior : java/lang/Enum {
+	public static final field ClearFilterThenExit Lio/github/darkryh/dispatch/widget/TableEscapeBehavior;
+	public static final field Exit Lio/github/darkryh/dispatch/widget/TableEscapeBehavior;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/darkryh/dispatch/widget/TableEscapeBehavior;
+	public static fun values ()[Lio/github/darkryh/dispatch/widget/TableEscapeBehavior;
+}
+
 public final class io/github/darkryh/dispatch/widget/TableKt {
-	public static final fun FilterableTable (Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lio/github/darkryh/dispatch/modifier/Modifier;Lkotlin/jvm/functions/Function2;ZZILjava/lang/String;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Ljava/lang/String;ZLio/github/darkryh/dispatch/widget/FilterableTableState;Landroidx/compose/runtime/Composer;III)V
+	public static final fun FilterableTable (Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lio/github/darkryh/dispatch/modifier/Modifier;Lkotlin/jvm/functions/Function2;ZZILjava/lang/String;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Ljava/lang/String;ZLio/github/darkryh/dispatch/widget/FilterableTableState;Lio/github/darkryh/dispatch/widget/TableEscapeBehavior;Landroidx/compose/runtime/Composer;IIII)V
 	public static final fun Table (Ljava/util/List;Ljava/util/List;Lio/github/darkryh/dispatch/modifier/Modifier;ZLcom/github/ajalt/mordant/rendering/TextStyle;Lcom/github/ajalt/mordant/rendering/TextStyle;Ljava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
 	public static final fun rememberTableState (ZILandroidx/compose/runtime/Composer;II)Lio/github/darkryh/dispatch/widget/FilterableTableState;
 }

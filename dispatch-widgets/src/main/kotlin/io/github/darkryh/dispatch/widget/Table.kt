@@ -265,7 +265,7 @@ fun <T> rememberTableState(
  * registered through [LocalKeyboardInterceptor]:
  * - Arrow Up/Down: move the selection
  * - Enter: confirm the selected row ([onRowSelected])
- * - Escape: exit ([onExit])
+ * - Escape: clear a non-empty filter first, then exit ([onExit]) — see [escapeBehavior]
  * - Character input: append to the filter (when [showFilter] is true)
  * - Backspace: remove the last filter character
  *
@@ -306,6 +306,8 @@ fun <T> rememberTableState(
  * @param noResultsStyle Style applied to the "no results" message.
  * @param noResultsText Text shown when no rows match the filter.
  * @param enabled Whether the table responds to keyboard input.
+ * @param escapeBehavior What Escape does while a filter is typed: [TableEscapeBehavior.ClearFilterThenExit]
+ *   (the default) clears it and stays, so the next Escape exits; [TableEscapeBehavior.Exit] always exits.
  * @param state State holder for visibility, selection and filtering.
  */
 @Composable
@@ -332,6 +334,7 @@ fun <T> FilterableTable(
     noResultsText: String = "No matching rows",
     enabled: Boolean = true,
     state: FilterableTableState<T> = rememberTableState(),
+    escapeBehavior: TableEscapeBehavior = TableEscapeBehavior.ClearFilterThenExit,
 ) {
     if (columns.isEmpty()) return
 
@@ -365,7 +368,11 @@ fun <T> FilterableTable(
                     true
                 },
                 onCancel = {
-                    onExitCallback()
+                    if (escapeBehavior == TableEscapeBehavior.ClearFilterThenExit && state.filterText.isNotEmpty()) {
+                        state.clearFilter()
+                    } else {
+                        onExitCallback()
+                    }
                     true
                 },
                 onBackspace = {
@@ -578,4 +585,15 @@ internal fun <T> computeTableColumnWidths(
     }
 
     return resolved.toList()
+}
+
+/**
+ * What Escape does in a [FilterableTable] while its filter has text.
+ */
+enum class TableEscapeBehavior {
+    /** Clear the filter and stay on the table; Escape on an empty filter exits. */
+    ClearFilterThenExit,
+
+    /** Always exit, whatever the filter holds (the behaviour before 1.0.0-beta08). */
+    Exit,
 }
