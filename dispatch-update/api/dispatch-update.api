@@ -110,6 +110,7 @@ public final class io/github/darkryh/dispatch/update/UpdateComposableKt {
 
 public final class io/github/darkryh/dispatch/update/UpdateConfig {
 	public static final field $stable I
+	public fun <init> ()V
 	public synthetic fun <init> (ZZJLjava/util/Map;Ljava/util/Map;Lio/github/darkryh/dispatch/update/UpdateSource;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (ZZJLjava/util/Map;Ljava/util/Map;Lio/github/darkryh/dispatch/update/UpdateSource;Ljava/lang/String;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
