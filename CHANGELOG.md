@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta08] - 2026-12-09
+
+### Changed
+
+- **Escape in a `FilterableTable` clears a typed filter before it exits.** Previously Escape always
+  called `onExit`, so a user who typed a filter and pressed Escape to undo it left the screen. Now
+  the first Escape clears the filter and stays; Escape on an empty filter calls `onExit` as before.
+  Choose the behaviour with the new `escapeBehavior` parameter: `TableEscapeBehavior.ClearFilterThenExit`
+  (the default) or `TableEscapeBehavior.Exit` (the old behaviour). The new parameter changes the
+  compiled signature of `FilterableTable`, so code built against beta07 must be recompiled.
+
 ## [1.0.0-beta07] - 2026-12-09
 
 ### Fixed
@@ -257,7 +268,8 @@ full-repaint behavior are unchanged.
   [how-to](docs/how-to/tune-idle-hibernation.md).
 - `LICENSE` (Apache 2.0), `README.md`, and this changelog.
 
-[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta07...HEAD
+[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta08...HEAD
+[1.0.0-beta08]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta07...v1.0.0-beta08
 [1.0.0-beta07]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta06...v1.0.0-beta07
 [1.0.0-beta06]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta05...v1.0.0-beta06
 [1.0.0-beta05]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta04...v1.0.0-beta05
