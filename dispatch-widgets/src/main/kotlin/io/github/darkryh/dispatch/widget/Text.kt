@@ -136,12 +136,7 @@ internal class TextMeasurable(
                             TextOverflow.Ellipsis -> {
                                 val truncated = list.take(effectiveMaxLines).toMutableList()
                                 if (truncated.isNotEmpty()) {
-                                    val lastLine = truncated.last()
-                                    truncated[truncated.lastIndex] =
-                                        when {
-                                            lastLine.length > 3 -> lastLine.dropLast(3) + "..."
-                                            else -> "..."
-                                        }
+                                    truncated[truncated.lastIndex] = ellipsizeStyledLine(truncated.last())
                                 }
                                 truncated
                             }
@@ -258,5 +253,79 @@ internal class TextMeasurable(
                     )
                 },
             )
+    }
+}
+
+/**
+ * Ends a rendered line with `...` while keeping its visible width.
+ *
+ * The line already carries ANSI styling, so it is cut by visible characters: the last three
+ * visible characters give way to the ellipsis, and every escape sequence is kept, including the
+ * resets after the cut point. Cutting raw characters instead would split a reset such as
+ * `ESC[0m`, leaving `0m` on screen and a line wider than the one measured.
+ */
+internal fun ellipsizeStyledLine(line: String): String {
+    var visible = 0
+    var index = 0
+    while (index < line.length) {
+        val skip = styledEscapeLength(line, index)
+        if (skip > 0) {
+            index += skip
+        } else {
+            visible++
+            index += Character.charCount(line.codePointAt(index))
+        }
+    }
+    if (visible <= ELLIPSIS.length) return ELLIPSIS
+
+    val keep = visible - ELLIPSIS.length
+    val out = StringBuilder(line.length)
+    var kept = 0
+    index = 0
+    while (index < line.length) {
+        val skip = styledEscapeLength(line, index)
+        if (skip > 0) {
+            out.append(line, index, index + skip)
+            index += skip
+            continue
+        }
+        val next = index + Character.charCount(line.codePointAt(index))
+        if (kept < keep) {
+            out.append(line, index, next)
+            kept++
+            if (kept == keep) out.append(ELLIPSIS)
+        }
+        index = next
+    }
+    return out.toString()
+}
+
+private const val ELLIPSIS = "..."
+
+/** Length of the CSI, OSC or two-byte escape sequence starting at [start], or 0 when there is none. */
+private fun styledEscapeLength(
+    text: String,
+    start: Int,
+): Int {
+    if (text[start] != '\u001B' || start + 1 >= text.length) return 0
+    return when (text[start + 1]) {
+        '[' -> {
+            var i = start + 2
+            while (i < text.length) {
+                if (text[i] in '@'..'~') return i - start + 1
+                i++
+            }
+            0
+        }
+        ']' -> {
+            var i = start + 2
+            while (i < text.length) {
+                if (text[i] == '\u0007') return i - start + 1
+                if (text[i] == '\u001B' && i + 1 < text.length && text[i + 1] == '\\') return i - start + 2
+                i++
+            }
+            0
+        }
+        else -> 2
     }
 }

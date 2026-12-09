@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta07] - 2026-12-09
+
+### Fixed
+
+- **Text cut off with `TextOverflow.Ellipsis` no longer prints a broken escape code.** When a styled
+  `Text` was longer than `maxLines`, the ellipsis replaced the last three *characters* of the
+  rendered line, which are the line's closing style reset (`ESC[39m`, `ESC[0m`). The cut left a
+  stray `0m` on screen and a line three cells wider than measured, so it wrapped and pushed a blank
+  row under it. The ellipsis now replaces the last three visible characters and keeps every escape
+  sequence, including hyperlinks.
+
 ## [1.0.0-beta06] - 2026-12-09
 
 ### Fixed
@@ -246,7 +257,8 @@ full-repaint behavior are unchanged.
   [how-to](docs/how-to/tune-idle-hibernation.md).
 - `LICENSE` (Apache 2.0), `README.md`, and this changelog.
 
-[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta06...HEAD
+[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta07...HEAD
+[1.0.0-beta07]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta06...v1.0.0-beta07
 [1.0.0-beta06]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta05...v1.0.0-beta06
 [1.0.0-beta05]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta04...v1.0.0-beta05
 [1.0.0-beta04]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta03...v1.0.0-beta04
