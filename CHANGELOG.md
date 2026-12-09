@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta06] - 2026-12-09
+
+### Fixed
+
+- **Dispatch apps no longer crash the JVM at startup on JDK 22+ on macOS.** Mordant picks its FFM
+  terminal backend (`mordant-jvm-ffm`) on JDK 22 and newer, and Mordant 3.0.2's backend corrupted
+  memory when entering raw mode on macOS (ajalt/mordant#309). The damage surfaced later as a native
+  crash at a random point — typically a "bad pointer dereference" inside `libjvm` while loading a
+  class — with no Java stack trace and no `hs_err` file. Mordant is now 3.1.1, which fixes it.
+  Reproduced under a PTY with a Katalyst backend on JDK 25: 4 crashes in 6 launches before, 0 in 16
+  after.
+
+### Changed
+
+- Kotlin 2.5.0 (consumers need Kotlin 2.4 or newer to read the metadata), Compose runtime 1.12.2,
+  kotlinx.serialization 1.13.0, Ktor 3.6.2, SQLDelight 2.4.1, Mordant 3.1.1.
+- Build: Gradle 9.9.3, Kotest 6.2.7, Kover 0.9.11, Dokka 2.3.1, GraalVM build tools 1.1.20,
+  binary-compatibility-validator 0.18.2, ktlint-gradle 15.0.0.
+
+### Added
+
+- `UpdateConfig()` — Kotlin 2.5 emits a public no-arg constructor for it, since every parameter has
+  a default.
+
 ## [1.0.0-beta05] - 2026-08-26
 
 ### Fixed
@@ -222,7 +246,10 @@ full-repaint behavior are unchanged.
   [how-to](docs/how-to/tune-idle-hibernation.md).
 - `LICENSE` (Apache 2.0), `README.md`, and this changelog.
 
-[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta03...HEAD
+[Unreleased]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta06...HEAD
+[1.0.0-beta06]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta05...v1.0.0-beta06
+[1.0.0-beta05]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta04...v1.0.0-beta05
+[1.0.0-beta04]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta03...v1.0.0-beta04
 [1.0.0-beta03]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta02...v1.0.0-beta03
 [1.0.0-beta02]: https://github.com/darkryh/dispatch/compare/v1.0.0-beta01...v1.0.0-beta02
 [1.0.0-beta01]: https://github.com/darkryh/dispatch/releases/tag/v1.0.0-beta01
